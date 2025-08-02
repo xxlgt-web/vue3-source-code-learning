@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>life_cycle</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   render,
+      //   Fragment,
+      //   h,
+      //   reactive,
+      //   ref,
+      //   onBeforeMount,
+      //   onMounted,
+      //   onBeforeUpdate,
+      //   onUpdated,
+      //   getCurrentInstance,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import {
+        render,
+        h,
+        Text,
+        Fragment,
+        ref,
+        onBeforeMount,
+        onMounted,
+        onBeforeUpdate,
+        onUpdated,
+        getCurrentInstance,
+      } from "../dist/runtime-dom.js";
+
+      /* 
+        生命周期钩子只能在组件中使用（因为与组件的 instance 关联）
+        组件生命周期
+          初始化： 父初始化 -> 子初始化 -> 子完成 -> 父完成
+          更新： 父更新 -> 子更新 -> 子完成 -> 父完成
+
+        setup = beforeCreate + created
+
+        生命周期钩子是在组件实例初始化时注册的
+
+        TODO 不获取 DOM 元素，仅修改状态 将修改状态的逻辑放到 onBeforeMount 最好，防止DOM重复渲染
+        需要获取DOM元素，就从 onMounted 中开始
+
+      */
+
+      const ChildComponent = {
+        props: {
+          value: Number,
+        },
+        setup(props) {
+          console.log(
+            getCurrentInstance(),
+            "child instance getCurrentInstance"
+          );
+          console.log("child setup");
+
+          onBeforeMount(() => {
+            console.log("child onBeforeMount");
+          });
+          onMounted(() => {
+            console.log("child onMounted");
+          });
+          onBeforeUpdate(() => {
+            console.log("child onBeforeUpdate");
+          });
+          onUpdated(() => {
+            console.log("child onUpdated");
+          });
+
+          return () => {
+            return h("div", [h("span", `子组件：${props.value}`)]);
+          };
+        },
+      };
+
+      const VueComponent = {
+        setup() {
+          const count = ref(0);
+          console.log(getCurrentInstance(), "father instance");
+          console.log("setup");
+
+          onBeforeMount(() => {
+            count.value++;
+            console.log(getCurrentInstance(), "father onBeforeMount");
+            console.log("father onBeforeMount");
+          });
+          onMounted(() => {
+            console.log(
+              getCurrentInstance(),
+              "father onMounted getCurrentInstance"
+            );
+            console.log("father onMounted");
+            count.value++; // !!! 在 onMounted 生命周期执行的回调不会触发视图的更新
+          });
+          onBeforeUpdate(() => {
+            console.log(count.value, "father onBeforeUpdate");
+          });
+          onUpdated(() => {
+            console.log(count.value, "father onUpdated");
+          });
+
+          return () => {
+            return h("div", [
+              h("span", `父组件：`),
+              h(
+                "button",
+                {
+                  onClick: () => count.value++,
+                },
+                count.value
+              ),
+              h(ChildComponent, { value: count.value }),
+            ]);
+          };
+        },
+      };
+
+      const attrs = { a: 1, b: 2, name: "ZQ", age: 10 };
+      render(h(VueComponent, attrs), app);
+    </script>
+  </body>
+</html>

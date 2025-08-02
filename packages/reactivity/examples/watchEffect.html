@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>watchEffect</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // 官方
+      // import {
+      //   reactive,
+      //   effect,
+      //   ref,
+      //   watch,watchEffect
+      // } from "../../node_modules/vue/dist/vue.esm-browser.js";
+
+      // 自写
+      import {
+        reactive,
+        ref,
+        effect,
+        watch,
+        watchEffect,
+      } from "./dist/reactivity.js";
+
+      const obj = {
+        name: "xiaoxiaolin",
+        age: 25,
+        showName: true,
+        hobby: {
+          game: "CF",
+        },
+      };
+      const state = reactive(obj);
+
+      watchEffect(() => {
+        // effect -> reactiveEffect(getter, getter)
+        console.log(state.name + "-" + state.age);
+      });
+
+      setTimeout(() => {
+        state.name = "handsome";
+        state.name = "YYDS";
+      }, 1e3);
+    </script>
+  </body>
+</html>

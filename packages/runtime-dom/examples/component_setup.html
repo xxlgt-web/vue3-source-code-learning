@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>component_setup</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   Fragment,
+      //   h,
+      //   reactive,
+      //   ref,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h, Text, Fragment, ref } from "../dist/runtime-dom.js";
+
+      const VueComponent = {
+        setup(props, { emit, slots, attrs, expose }) {
+          console.log(emit);
+          console.log(slots);
+          console.log(attrs);
+          console.log(expose);
+          const data = ref({ a: "x", b: "y" });
+
+          setTimeout(() => {
+            data.value.a = "x1";
+            data.value.b = "y1";
+          }, 1e3);
+
+          // return () => {
+          //   return h("div", [
+          //     h("div", {}, data.value.a),
+          //     h("div", {}, "hello"),
+          //     h("div", {}, data.value.b),
+          //   ]);
+          // };
+
+          return {
+            data,
+          };
+        },
+        render(proxy) {
+          return h("div", [
+            h("div", {}, proxy.data.a),
+            h("div", {}, "hello"),
+            h("button", {}, proxy.data.b),
+            h("div", {}, proxy.data.b),
+          ]);
+        },
+      };
+
+      const attrs = { a: 1, b: 2, name: "ZQ", age: 10 };
+      render(h(VueComponent, attrs), app);
+    </script>
+  </body>
+</html>

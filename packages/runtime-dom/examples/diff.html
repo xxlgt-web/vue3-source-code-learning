@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>全量diff</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   h,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h } from "../dist/runtime-dom.js";
+
+      // 创建一个虚拟DOM
+
+      // // 1.头部相同
+      // const ele1 = h("div", [
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      //   h("p", { key: "c" }, "c"),
+      // ]);
+      // const ele2 = h("div", [
+      //   h("p", { key: "a", style: { color: "red" } }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      //   h("p", { key: "d" }, "d"),
+      //   h("p", { key: "e" }, "e"),
+      // ]);
+
+      //   // 2.尾部相同
+      // const ele1 = h("div", [
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      //   h("p", { key: "c" }, "c"),
+      // ]);
+      // const ele2 = h("div", [
+      //   h("p", { key: "d" }, "d"),
+      //   h("p", { key: "e" }, "e"),
+      //   h("p", { key: "b" }, "b"),
+      //   h("p", { key: "c" }, "c"),
+      // ]);
+
+      // 3.增加元素
+      // const ele1 = h("div", [
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      // ]);
+      // const ele2 = h("div", [
+      //   h("p", { key: "d" }, "d"),
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      // ]);
+      // const ele1 = h("div", [
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      // ]);
+      // const ele2 = h("div", [
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      //   h("p", { key: "c" }, "c"),
+      // ]);
+
+      // 4.删除元素
+      // const ele1 = h("div", [
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      //   h("p", { key: "c" }, "c"),
+      // ]);
+      // const ele2 = h("div", [
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      // ]);
+
+      // const ele1 = h("div", [
+      //   h("p", { key: "a" }, "a"),
+      //   h("p", { key: "b" }, "b"),
+      //   h("p", { key: "c" }, "c"),
+      // ]);
+      // const ele2 = h("div", [
+      //   h("p", { key: "b" }, "b"),
+      //   h("p", { key: "c" }, "c"),
+      // ]);
+
+      // 5.乱序
+      const ele1 = h("div", [
+        h("p", { key: "a" }, "a"),
+        h("p", { key: "b" }, "b"),
+        h("p", { key: "c" }, "c"),
+        h("p", { key: "d" }, "d"),
+        h("p", { key: "e", style: { fontWeight: "bold", color: "red" } }, "e"),
+        h("p", { key: "f" }, "f"),
+        h("p", { key: "g" }, "g"),
+      ]);
+      const ele2 = h("div", [
+        h("p", { key: "a" }, "a"),
+        h("p", { key: "b" }, "b"),
+        h(
+          "p",
+          { key: "e", style: { fontWeight: "bold", color: "green" } },
+          "e"
+        ),
+        h("p", { key: "c" }, "c"),
+        h("p", { key: "d" }, "d"),
+        h("p", { key: "h" }, "h"),
+        h("p", { key: "f" }, "f"),
+        h("p", { key: "g" }, "g"),
+      ]);
+
+      render(ele1, app);
+
+      setTimeout(() => {
+        render(ele2, app);
+      }, 3e3);
+    </script>
+  </body>
+</html>

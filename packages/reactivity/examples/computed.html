@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>computed</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // 官方
+      // import {
+      //   reactive,
+      //   effect,
+      //   ref,
+      //   computed
+      // } from '/node_modules/@vue/reactivity/dist/reactivity.esm-browser.js'
+
+      // 自写
+      import { computed, reactive, effect } from "./dist/reactivity.js";
+
+      const obj = { name: "xiaoxiaolin", age: 25, showName: true };
+      const state = reactive(obj);
+
+      // 依赖关系：计算属性 aliasName，计算属性依赖的值是 name
+      const aliasName = computed({
+        get: () => {
+          console.log("computed runner");
+          return state.name;
+        },
+        set(value) {
+          console.log(value, "setter");
+          state.age = 15;
+        },
+      });
+
+      effect(() => {
+        console.log("effect runner");
+        // debugger;
+        document.body.innerHTML = `<h1>${aliasName.value}</h1>`;
+      });
+
+      // debugger;
+      console.log(aliasName.value); // 拿的是缓存之前的值
+
+      setTimeout(() => {
+        console.log("第一次：修改了 name 属性");
+        debugger;
+        state.name = "handsome";
+
+        console.log(aliasName.value);
+
+        setTimeout(() => {
+          console.log("第二次：修改了 name 属性");
+          // debugger;
+          state.name = "zq";
+          console.log(aliasName.value);
+        }, 2e3);
+      }, 1e3);
+    </script>
+  </body>
+</html>

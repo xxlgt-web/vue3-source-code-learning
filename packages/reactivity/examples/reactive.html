@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reactive</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <button>change</button>
+    <script type="module">
+      // 官方
+      // import {
+      //   reactive,
+      //   effect
+      // } from '/node_modules/@vue/reactivity/dist/reactivity.esm-browser.js'
+
+      // 自写
+      import { reactive, effect } from "../dist/reactivity.js";
+
+      const obj = { name: "xiaoxiaolin", age: 25, showName: true };
+      const state = reactive(obj);
+
+      /*
+        effect 副作用 数据变化后，可以让 effect 重新执行 ，重新渲染页面 组件、computed、watch都是基于 effect 来实现
+           初始胡会执行一次
+      */
+
+      // effect(() => {
+      //   console.log(state.name)
+
+      //   effect(() => {
+      //     console.log(state.name)
+      //   })
+
+      //   console.log(state.age)
+      // })
+
+      // effect(() => {
+      //   app.innerHTML = `姓名：${state.name} 年龄：${state.age}`
+      // })
+
+      // setTimeout(() => {
+      //   // state.age++ // 数据变化后 会重新执行 effect
+      //   state.age = state.age + 1
+      // }, 1e3)
+
+      // 3、同一个 effect 访问了 3 次 name，其实只需要收集一次就可以了
+      // effect(() => {
+      //   app.innerHTML = state.showName
+      //     ? state.name + state.name + state.name
+      //     : state.age
+      // })
+      // setTimeout(() => {
+      //   state.showName = !state.showName
+      // }, 1e3)
+
+      // 4.无用依赖未清理 调度执行
+      // const runner = effect(
+      //   () => {
+      //     console.log('effect 执行了')
+      //     app.innerHTML = state.showName ? state.name : state.age
+      //   },
+      //   {
+      //     scheduler: () => {
+      //       console.log('数据更新了，不重新渲染，走自己的路')
+      //       runner()
+      //     }
+      //   }
+      // )
+
+      // setTimeout(() => {
+      //   console.log('showName 修改了')
+      //   state.showName = false
+
+      //   setTimeout(() => {
+      //     console.log('name 修改了')
+      //     state.name = 'handsome'
+      //   }, 1e3)
+      // }, 1e3)
+
+      // // 5. 防止递归调用
+      // effect(() => {
+      //   app.innerHTML = state.name
+      //   state.name = Math.random()
+      // })
+
+      // 6.深度代理
+      const state2 = reactive({
+        ...obj,
+        address: { city: "北京" },
+      });
+
+      console.log(state2);
+
+      document.querySelector("button").onclick = function () {
+        console.log("change");
+        state2.showName = !state2.showName;
+      };
+
+      effect(() => {
+        app.innerHTML = state2.showName;
+      });
+
+      // setTimeout(() => {
+      //   state2.showName = !state2.showName;
+      // }, 1e3);
+    </script>
+  </body>
+</html>

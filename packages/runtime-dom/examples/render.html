@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>runtime-dom-render</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import {
+        createRenderer,
+        h,
+      } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { rendererOptions, render } from "../dist/runtime-dom.js";
+
+      // 创建一个虚拟DOM
+      const vNode = h(
+        "h1",
+        {
+          style: { color: "red", cursor: "pointer" },
+          class: "initialize",
+          onClick: (e) => {
+            console.log(e);
+            alert("initialize");
+          },
+          customAttr: "initialize",
+        },
+        // [h("p", "初始化"), h("p", "初始化")]
+        // ["初始化", "初始化"]
+        // ["初始化", h("p", "初始化")]
+        [h("p", "初始化"), "初始化"]
+      );
+
+      const vNode2 = h(
+        "h1",
+        {
+          style: { color: "green", cursor: "pointer" },
+          class: "update",
+          onClick: (e) => alert("update"),
+          customAttr: "update",
+        },
+        "更新"
+      );
+
+      // 自定义的 render
+      render(vNode, app);
+
+      // setTimeout(() => {
+      //   render(vNode2, app);
+      // }, 2000);
+    </script>
+  </body>
+</html>

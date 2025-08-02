@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>runtime-dom-patchElement</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   h,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h } from "../dist/runtime-dom.js";
+
+      // 创建一个虚拟DOM
+
+      const ele1 = h("h1", { style: { fontSize: "12px" } }, ["文本", "文本"]);
+      // const ele1 = h("h1", { style: { fontSize: "12px" } }, "文本");
+      // const ele1 = h("h1", { style: { fontSize: "12px" } });
+
+      const ele2 = h(
+        "h1",
+        {
+          style: { color: "red", cursor: "pointer" },
+        },
+        [h("a", "文本"), h("a", "文本")]
+      );
+      // const ele2 = h("h1");
+
+      // const ele2 = h("div", { style: { fontSize: "14px" } }, "文本");
+
+      render(ele1, app);
+
+      setTimeout(() => {
+        render(ele2, app);
+      }, 2000);
+    </script>
+  </body>
+</html>

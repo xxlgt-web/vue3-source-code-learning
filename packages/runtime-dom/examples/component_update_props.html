@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>component_update_props</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   Fragment,
+      //   Text,
+      //   h,
+      //   reactive,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h, Text, Fragment } from "../dist/runtime-dom.js";
+
+      // 组件的更新有三种情况：
+      // 状态（响应式数据data）
+      // 属性（props）
+      // 插槽（slot 也是属性 children）
+
+      const VueComponent = {
+        props: { address: String },
+        render() {
+          console.log("child component render");
+
+          return h(Text, this.address);
+        },
+      };
+
+      let count = 1;
+
+      const RenderComponent = {
+        data() {
+          return { flag: true };
+        },
+        render() {
+          console.log("father component render");
+
+          // setTimeout(() => {
+          //   console.log("注册完 click 事件了");
+          //   document.querySelector("button").addEventListener("click", () => {
+          //     console.log("count", count++);
+          //     this.age++;
+          //   });
+          //   document.querySelector("button").addEventListener("click", () => {
+          //     console.log("count", count++);
+          //     this.age++;
+          //   });
+          // }, 3e3);
+
+          return h(Fragment, [
+            h(
+              "button",
+              {
+                onClick: () => {
+                  this.flag = !this.flag;
+                },
+              },
+              "点击修改 flag"
+            ),
+            h("div", `flag: ${this.flag}`),
+            h(VueComponent, { address: this.flag ? "北京" : "上海" }),
+          ]);
+        },
+      };
+
+      render(h(RenderComponent), app);
+    </script>
+  </body>
+</html>

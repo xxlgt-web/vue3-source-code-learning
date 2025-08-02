@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>watch</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // 官方
+      // import {
+      //   reactive,
+      //   effect,
+      //   ref,
+      //   computed,
+      //   watch,
+      // } from "../../node_modules/vue/dist/vue.esm-browser.js";
+
+      // 自写
+      import { reactive, ref, effect, watch } from "./dist/reactivity.js";
+
+      // 1. reactive getter
+      // const obj = {
+      //   name: "xiaoxiaolin",
+      //   age: 25,
+      //   showName: true,
+      //   hobby: {
+      //     game: "CF",
+      //   },
+      // };
+      // const state = reactive(obj);
+
+      // const unwatch = watch(
+      //   () => state.name,
+      //   (newValue, oldValue) => {
+      //     console.log(newValue, oldValue);
+      //   },
+      //   {
+      //     immediate: true,
+      //   }
+      // );
+      // unwatch();
+
+      // setTimeout(() => {
+      //   console.log("修改了 state 的 name 属性");
+      //   state.name = "handsome";
+      // }, 1e3);
+
+      // 2. ref
+      // const count = ref(0);
+
+      // watch(count, (newValue, oldValue) => {
+      //   console.log(newValue, oldValue);
+      // });
+
+      // setTimeout(() => {
+      //   count.value = 100;
+      // }, 1e3);
+
+      // 3. onCleanup 清理函数
+
+      const getData = (time) => {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            resolve(time);
+          }, time);
+        });
+      };
+
+      const mark = ref("TMQQ");
+
+      // const queue = [];
+      let time = 3000;
+
+      watch(
+        mark,
+        async (newValue, oldValue, onCleanup) => {
+          console.log("watch runner", newValue, oldValue);
+          time -= 1000;
+          let flag = true;
+
+          // while (queue.length) {
+          //   const fn = queue.shift();
+          //   fn();
+          // }
+          // queue.push(() => {
+          //   flag = false;
+          // });
+
+          // 清理上一次的操作
+          onCleanup(() => {
+            flag = false;
+          });
+
+          const r = await getData(time);
+
+          if (flag) {
+            app.innerHTML = r;
+          }
+        },
+        {
+          flush: "sync",
+        }
+      );
+
+      setTimeout(() => {
+        mark.value = "ZQ";
+        mark.value = "YYDS";
+      }, 1e3);
+    </script>
+  </body>
+</html>

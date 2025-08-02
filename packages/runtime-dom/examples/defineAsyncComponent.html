@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>defineAsyncComponent</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   render,
+      //   Fragment,
+      //   h,
+      //   reactive,
+      //   ref,
+      //   onBeforeMount,
+      //   onMounted,
+      //   onBeforeUpdate,
+      //   onUpdated,
+      //   getCurrentInstance,
+      //   defineAsyncComponent,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import {
+        render,
+        h,
+        Text,
+        Fragment,
+        ref,
+        onBeforeMount,
+        onMounted,
+        onBeforeUpdate,
+        onUpdated,
+        getCurrentInstance,
+        defineAsyncComponent,
+      } from "../dist/runtime-dom.js";
+
+      // 异步组件原理和图片懒加载的原理类似
+      // 基于状态来实现 loaded ? h(组件) : h(空接点)
+
+      let index = 0;
+
+      const MyComponent = defineAsyncComponent({
+        loader: () => {
+          return new Promise((resolve, reject) => {
+            setTimeout(() => {
+              if (index++ == 2) {
+                resolve({
+                  render() {
+                    return h("div", "hello");
+                  },
+                });
+              } else {
+                reject("前两次我不想加载");
+              }
+            }, 3e3);
+          });
+        },
+        timeout: 1000,
+        errorComponent: {
+          render() {
+            return h("div", "error~~~");
+          },
+        },
+        delay: 500,
+        loadingComponent: {
+          render() {
+            return h("div", "loading...");
+          },
+        },
+        onError(error, retry, reject, index) {
+          console.log(error, retry, reject, index);
+          setTimeout(() => {
+            retry();
+            console.log("尝试重新加载");
+          }, 1e1);
+        },
+      });
+      console.log(MyComponent, "MyComponent");
+      render(h(MyComponent), app);
+    </script>
+  </body>
+</html>

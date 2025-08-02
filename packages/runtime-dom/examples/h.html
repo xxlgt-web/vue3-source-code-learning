@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>runtime-dom</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   h,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h } from "../dist/runtime-dom.js";
+
+      /*
+        h 方法
+
+
+        参数类型：
+          h(类型)
+          h(类型, 属性/子元素)
+          h(类型, 属性, 子元素) 标准的
+
+
+        两个参数：
+          1.第二个元素可能是属性，也可能是虚拟节点（__v_isVNode = true）
+          2.第二个参数就是一个数组
+          3.其他情况就是属性
+          4.直接传递非对象的就是文本
+          5.
+
+
+        参数类型超过 三个（第二个参数只能是属性）
+        h(类型, 属性, 子元素, 子元素, ...)
+          h("div", {}, "初始化", "初始化")
+      */
+
+      // 创建一个虚拟DOM
+
+      // const ele1 = h("div");
+      // console.log(ele1);
+
+      // const ele2 = h("div", { style: { color: "red", cursor: "pointer" } });
+      // console.log(ele2);
+
+      // const ele3 = h("div", h("p", "初始化"));
+      // console.log(ele3);
+
+      const ele4 = h("div", "初始化");
+      console.log(ele4);
+
+      // const ele5 = h(
+      //   "h1",
+      //   {
+      //     style: { color: "red", cursor: "pointer" },
+      //   },
+      //   [h("p", "初始化"), "初始化"]
+      // );
+      // console.log(ele5);
+
+      // const ele6 = h(
+      //   "h1",
+      //   {
+      //     style: { color: "red", cursor: "pointer" },
+      //   },
+      //   h("p", "初始化"),
+      //   "初始化",
+      //   h("p", "初始化")
+      // );
+      // console.log(ele6);
+
+      render(ele4, app);
+
+      setTimeout(() => {
+        render(null, app);
+      }, 2000);
+    </script>
+  </body>
+</html>

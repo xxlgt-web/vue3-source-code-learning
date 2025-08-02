@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>index</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      import {
+        render,
+        Fragment,
+        h,
+        reactive,
+        ref,
+        onBeforeMount,
+        onMounted,
+        onBeforeUpdate,
+      } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      // import {
+      //   render,
+      //   h,
+      //   Text,
+      //   Fragment,
+      //   ref,
+      //   onBeforeMount,
+      //   onMounted,
+      // } from "../dist/runtime-dom.js";
+
+      const App = {
+        props: ["a", "b"],
+        setup(props) {
+          const flag = ref(true);
+
+          function VueComponent(props1) {
+            console.log("render VueComponent"); // 只会在创建时执行一次
+            return h("div", props1.a + props1.b);
+          }
+
+          const fn = (props2) => {
+            console.log("render fn"); // render函数每次更新都会执行
+            return h("div", props2.x + props2.y);
+          };
+
+          setTimeout(() => {
+            console.log("flag 11111111111");
+            flag.value = false;
+            setTimeout(() => {
+              console.log("flag 22222222222");
+              flag.value = true;
+            }, 3e3);
+          }, 3e3);
+
+          return () => {
+            return flag.value
+              ? h("div", null, [
+                  h(VueComponent, { a: props.a, b: props.b }),
+                  fn({ x: props.a, y: props.b }),
+                ])
+              : h("div", null, [
+                  h(VueComponent, { a: props.a, b: props.b }),
+                  fn({ x: props.a, y: props.b }),
+                ]);
+          };
+        },
+      };
+
+      const attrs = { a: 1, b: 2 };
+      render(h(App, attrs), app);
+    </script>
+  </body>
+</html>

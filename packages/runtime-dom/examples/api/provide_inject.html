@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>provide_inject</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   render,
+      //   Fragment,
+      //   Text,
+      //   h,
+      //   reactive,
+      //   ref,
+      //   provide,
+      //   inject,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import {
+        render,
+        h,
+        Text,
+        Fragment,
+        ref,
+        provide,
+        inject,
+      } from "../../dist/runtime-dom.js";
+
+      const P3 = {
+        name: "P3",
+        setup() {
+          const value = inject("value");
+
+          return () => {
+            return h("div", [`P3: ${value.value}`]);
+          };
+        },
+      };
+
+      const P2 = {
+        name: "P2",
+        setup() {
+          const value = inject("value");
+
+          return () => {
+            // return h("div", [h(Text, `P2: ${value.value}`), h(P3)]);
+            return h("div", [`P2: ${value.value}`, h(P3)]);
+          };
+        },
+      };
+
+      const P1 = {
+        name: "P1",
+        setup() {
+          const count = ref(0);
+          provide("value", count);
+
+          setTimeout(() => {
+            // debugger;
+            count.value++;
+          }, 1e3);
+
+          return () => {
+            // return h("div", [h(Text, `P1:${count.value}`), h(P2)]);
+            return h("div", [`P1:${count.value}`, h(P2)]);
+          };
+        },
+      };
+
+      // provide 在父组件中提供数据
+      // inject 在后代组件中使用数据，传递的为响应式数据，接收的也是响应式数据
+      /* 
+        p1 -> p2 -> p3
+        将 p1 的 provide 给 p2
+        将 p2 的 provide 给 p3
+      */
+
+      render(h(P1), app);
+    </script>
+  </body>
+</html>

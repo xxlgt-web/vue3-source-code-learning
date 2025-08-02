@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>component_data_props</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   Fragment,
+      //   h,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h, Text, Fragment } from "../dist/runtime-dom.js";
+
+      const VueComponent = {
+        data() {
+          return {
+            x: "x",
+            y: "y",
+          };
+        },
+        props: {
+          name: {
+            type: String,
+            default() {
+              return "YYDS";
+            },
+          },
+          age: {
+            type: Number,
+            default() {
+              return 12;
+            },
+          },
+        },
+        render(proxy) {
+          console.log(proxy, "render");
+
+          // 属性 = attrs(非响应式的) + props(响应式的)
+          return h("div", [
+            h("div", {}, proxy.$attrs.a),
+            h("div", {}, "hello"),
+            h("div", {}, proxy.$attrs.b),
+          ]);
+        },
+      };
+
+      const attrs = { a: 1, b: 2, name: "ZQ", age: 10 };
+      render(h(VueComponent, attrs), app);
+    </script>
+  </body>
+</html>

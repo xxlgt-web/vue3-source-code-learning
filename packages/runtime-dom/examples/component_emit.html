@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>component_slots</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   Fragment,
+      //   Text,
+      //   h,
+      //   reactive,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h, Text, Fragment } from "../dist/runtime-dom.js";
+
+      const VueComponent = {
+        setup(props, { emit }) {
+          console.log("child component render");
+
+          return () => {
+            return h(
+              "button",
+              {
+                onClick: () => emit("myEvent", 1, 2, 3), // 或者 onClick: () => emit("MyEvent")
+              },
+              "点击"
+            );
+          };
+        },
+      };
+
+      let count = 1;
+
+      const RenderComponent = {
+        render() {
+          console.log("father component render");
+
+          return h(Fragment, [
+            h(VueComponent, {
+              onMyEvent: (...args) => {
+                console.log(args);
+                alert(1);
+              },
+            }),
+          ]);
+        },
+      };
+
+      render(h(RenderComponent), app);
+
+      // setTimeout(() => {
+      //   // 组件卸载
+      //   render(null, app);
+      // }, 1e3);
+    </script>
+  </body>
+</html>

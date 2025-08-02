@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ref</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // 官方
+      // import {
+      //   reactive,
+      //   effect,
+      //   ref,
+      //   toRef,
+      //   toRefs,
+      //   proxyRefs
+      // } from '/node_modules/@vue/reactivity/dist/reactivity.esm-browser.js'
+
+      // 自写
+      import {
+        reactive,
+        effect,
+        ref,
+        toRef,
+        toRefs,
+        proxyRefs,
+      } from "../dist/reactivity.js";
+
+      // // 1. ref
+      const flag = ref(true);
+
+      flag.value = false;
+      console.log(flag.value);
+
+      effect(() => {
+        app.innerHTML = flag.value;
+      });
+
+      setTimeout(() => {
+        flag.value = true;
+
+        setTimeout(() => {
+          flag.value = false;
+        }, 2e3);
+      }, 1e3);
+
+      // // 2.toRef
+      // const obj = { name: 'xiaoxiaolin', age: 25, showName: true }
+      // const state = reactive(obj)
+
+      // let name = toRef(state, 'name')
+      // let age = toRef(state, 'age')
+      // console.log(name, age)
+
+      // // 3.toRefs
+      // const obj = { name: 'xiaoxiaolin', age: 25, showName: true }
+      // const state = reactive(obj)
+
+      // let { name, age } = toRefs(state)
+      // console.log(name, age)
+
+      // 4.proxyRefs
+      // const obj = { name: ref('xiaoxiaolin'), age: 25, showName: true }
+      // // const state = reactive(obj)
+
+      // const stateProxy = proxyRefs({ ...obj, a: 100 })
+
+      // console.log(stateProxy.name, 'stateProxy')
+    </script>
+  </body>
+</html>

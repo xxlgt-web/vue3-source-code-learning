@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>component_async_update</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   Fragment,
+      //   Text,
+      //   h,
+      //   reactive,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h, Text, Fragment } from "../dist/runtime-dom.js";
+
+      const RenderComponent = {
+        data() {
+          return { count: 1 };
+        },
+        render() {
+          console.log("RenderComponent render");
+
+          setTimeout(() => {
+            this.count++;
+          }, 1e3);
+
+          return h(Text, `count: ${this.count}`);
+        },
+      };
+
+      render(h(RenderComponent), app);
+    </script>
+  </body>
+</html>

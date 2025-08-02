@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>component_slots</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      // import {
+      //   createRenderer,
+      //   render,
+      //   Fragment,
+      //   Text,
+      //   h,
+      //   reactive,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import { render, h, Text, Fragment } from "../dist/runtime-dom.js";
+
+      const VueComponent = {
+        setup(props, { slots }) {
+          console.log("child component render");
+
+          return () => {
+            return h(Fragment, [
+              slots.header("header"),
+              slots.default("default"),
+              slots.footer("footer"),
+            ]);
+          };
+        },
+      };
+
+      let count = 1;
+
+      const RenderComponent = {
+        setup() {
+          console.log("father component render");
+
+          return () => {
+            return h(Fragment, [
+              // 需要注意，给子组件传递插槽（参数是一个对象）的时候，h函数必须传递三个参数
+              // 当传递两个参数时，h函数会默认将第二个参数作为props
+              h(VueComponent, null, {
+                // 根据格式区分 children 是对象，表示 slots
+                header: (t) => h("div", "header-" + t),
+                default: (t) => h("div", "default-" + t),
+                footer: (t) => h("div", "footer-" + t),
+              }),
+            ]);
+          };
+        },
+      };
+
+      render(h(RenderComponent), app);
+
+      setTimeout(() => {
+        render(
+          h({
+            setup() {
+              console.log("father component render");
+
+              return () => {
+                return h(Fragment, [
+                  // 需要注意，给子组件传递插槽（参数是一个对象）的时候，h函数必须传递三个参数
+                  // 当传递两个参数时，h函数会默认将第二个参数作为props
+                  h(VueComponent, null, {
+                    // 根据格式区分 children 是对象，表示 slots
+                    header: (t) => h("div", "update-header-" + t),
+                    default: (t) => h("div", "update-default-" + t),
+                    footer: (t) => h("div", "update-footer-" + t),
+                  }),
+                ]);
+              };
+            },
+          }),
+          app
+        );
+      }, 3e3);
+    </script>
+  </body>
+</html>

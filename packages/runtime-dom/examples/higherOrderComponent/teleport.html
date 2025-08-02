@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>teleport</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="root"></div>
+    <div id="root2"></div>
+    <script type="module">
+      // import {
+      //   render,
+      //   Fragment,
+      //   Text,
+      //   h,
+      //   reactive,
+      //   Teleport,
+      // } from "/node_modules/@vue/runtime-dom/dist/runtime-dom.esm-browser.js";
+
+      import {
+        render,
+        h,
+        Text,
+        Fragment,
+        Teleport,
+      } from "../../dist/runtime-dom.js";
+
+      render(
+        h(Teleport, { to: "#root" }, [
+          h("div", "root上"),
+          h("div", "root上"),
+          h("div", "root上"),
+        ]),
+        app
+      );
+
+      // setTimeout(() => {
+      //   render(
+      //     h(Teleport, { to: "#root2" }, [
+      //       h("div", "root2 上"),
+      //       h("div", "root2 上"),
+      //       h("div", "root2 上"),
+      //     ]),
+      //     app
+      //   );
+      // }, 3e3);
+
+      setTimeout(() => {
+        render(null, app);
+      }, 3e3);
+    </script>
+  </body>
+</html>

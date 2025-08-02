@@ -1,0 +1,16 @@
+{
+  "name": "@my_vue/runtime-core",
+  "version": "1.0.0",
+  "module": "dist/runtime-core-esm-bundler.js",
+  "buildOptions": {
+    "name": "RuntimeCore",
+    "formats": [
+      "esm-bundler",
+      "cjs"
+    ]
+  },
+  "dependencies": {
+    "@my_vue/reactivity": "workspace:*",
+    "@my_vue/shared": "workspace:*"
+  }
+}
